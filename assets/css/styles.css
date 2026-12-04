@@ -449,3 +449,12 @@ section{scroll-margin-top:84px}
 .legal a{color:var(--brand);font-weight:600}
 .infobasica{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:var(--muted);background:var(--light);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0}
 .infobasica a{color:var(--brand)}
+
+.prose ol{margin:0 0 14px 20px}
+.prose .modelo{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:16px 18px;margin:10px 0 0}
+.prose .modelo p{font-size:15px}
+
+.acepta{display:flex;gap:8px;font-weight:500;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--body);margin:4px 0 12px;text-align:left}
+.acepta input{margin-top:3px;accent-color:var(--brandbt)}
+.acepta a,.pay-legal a{color:var(--brand);font-weight:700}
+.pay-legal{font-size:12px;line-height:1.45;color:var(--muted);margin-top:10px}

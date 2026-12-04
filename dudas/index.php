@@ -1,7 +1,7 @@
 <?php
 $baseDir = dirname(__DIR__);
 $pageTitle = 'Preguntas frecuentes | Osten Academy';
-$pageDescription = 'Diploma, plazas mínimas, formas de pago, descuentos para grupos y cursos online: todo lo que necesitas saber antes de apuntarte a Osten Academy.';
+$pageDescription = 'Precio, pago, confirmación, cancelaciones, devoluciones, diploma y descuentos: todo lo que necesitas saber antes de apuntarte a Osten Academy.';
 $pageCanonical = '/dudas/';
 $pageActive = 'dudas';
 $pageJsonLd = <<<'JSON'
@@ -88,7 +88,7 @@ $pageJsonLd = <<<'JSON'
    "@id": "https://academy.osten.es/dudas/#webpage",
    "url": "https://academy.osten.es/dudas/",
    "name": "Preguntas frecuentes | Osten Academy",
-   "description": "Diploma, plazas mínimas, formas de pago, descuentos para grupos y cursos online: todo lo que necesitas saber antes de apuntarte a Osten Academy.",
+   "description": "Precio, pago, confirmación, cancelaciones, devoluciones, diploma y descuentos: todo lo que necesitas saber antes de apuntarte a Osten Academy.",
    "inLanguage": "es-ES",
    "isPartOf": {
     "@id": "https://academy.osten.es/#website"
@@ -113,26 +113,18 @@ $pageJsonLd = <<<'JSON'
     },
     {
      "@type": "Question",
-     "name": "¿Me dan un diploma?",
+     "name": "¿Puedo ir si ya me he graduado?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sí. Al terminar recibes un diploma de asistencia de Osten Academy con las horas y los contenidos del taller."
+      "text": "Sí, si quedan plazas una semana antes del taller. Los estudiantes tienen prioridad."
      }
     },
     {
      "@type": "Question",
-     "name": "¿Y si no se llena el grupo?",
+     "name": "¿Qué incluye el precio?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "El taller se hace a partir de 8 alumnos. Si no se llega, te ofrecemos otra fecha o te devolvemos el importe completo."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Cómo se paga?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Con tarjeta, a través de la pasarela de pago segura de BBVA, que activaremos en los próximos días. Mientras tanto, envía tu preinscripción y te confirmamos plaza y forma de pago."
+      "text": "El taller completo, el material y el dossier, el café y el diploma de asistencia. Los precios son finales y están exentos de IVA: no hay gastos de gestión ni de envío."
      }
     },
     {
@@ -140,7 +132,71 @@ $pageJsonLd = <<<'JSON'
      "name": "¿Hay descuentos?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sí: packs de 3 talleres y de los 6 talleres, y un 10 % si venís 4 o más de la misma clase."
+      "text": "Sí: el pack de 3 talleres de 8 h (390 €), el de los 6 talleres (795 €) y un 10 % si venís 4 o más de la misma clase. Si eres delegado o delegada y organizas el grupo, tu plaza es gratis. Los descuentos no se acumulan entre sí."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo se paga?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Con tarjeta de débito o crédito, a través de la pasarela segura de BBVA. Introduces los datos de la tarjeta en la página del banco, así que nosotros no tenemos acceso a ellos. Antes de pagar tienes que aceptar los términos y condiciones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuándo tengo la plaza confirmada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cuando pagas. En ese momento te llega un email con la confirmación, el detalle de los talleres y las condiciones. Unos días antes del taller te escribimos con el lugar exacto, el horario y lo que debes llevar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Me enviáis algo a casa?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Los talleres son presenciales en Sevilla y no hay envíos. El material, el dossier y el diploma se entregan en el propio taller; si no puedes recoger el diploma, te lo mandamos en PDF por email."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Me dan un diploma?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Al terminar el taller completo recibes un diploma de asistencia de Osten Academy con las horas y los contenidos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo cancelar y que me devuelvan el dinero?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Tienes 14 días desde la inscripción para desistir sin dar explicaciones y te devolvemos todo. Después, puedes cancelar con devolución completa hasta 7 días antes del taller. Escríbenos a academy@osten.es."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Y si no puedo ir y quedan menos de 7 días?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No hay devolución, pero no pierdes la plaza: puedes cedérsela a otro estudiante avisándonos antes del taller, o pasarla a otra edición del mismo taller si hay sitio."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo y cuándo se hace la devolución?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Al mismo medio de pago que usaste, sin ningún coste y en un máximo de 14 días. Si cancelas un taller de un pack, te devolvemos la diferencia entre lo que pagaste y el precio de los talleres que mantienes. Todo el detalle está en los términos y condiciones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Y si no se llena el grupo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "El taller se hace a partir de 8 alumnos. Si no se llega, te avisamos con al menos 7 días de antelación y eliges entre otra fecha o la devolución del importe completo."
      }
     },
     {
@@ -149,14 +205,6 @@ $pageJsonLd = <<<'JSON'
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Estamos preparando el temario. Si quieres que te avisemos, pulsa «Avisadme cuando estén» en la sección Online o indícalo en tu preinscripción."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "¿Puedo ir si ya me he graduado?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sí, si quedan plazas una semana antes del taller. Los estudiantes tienen prioridad."
      }
     }
    ]
@@ -193,10 +241,18 @@ require "$baseDir/lib/header.php";
     <h2>Antes de apuntarte</h2>
     <div class="faq">
       <details><summary>¿Necesito experiencia previa?</summary><p>No. Basta con estar en 3.º o 4.º de Fisioterapia o Medicina. Empezamos por la base y vamos subiendo de nivel en el mismo día.</p></details>
-      <details><summary>¿Me dan un diploma?</summary><p>Sí. Al terminar recibes un diploma de asistencia de Osten Academy con las horas y los contenidos del taller.</p></details>
-      <details><summary>¿Y si no se llena el grupo?</summary><p>El taller se hace a partir de 8 alumnos. Si no se llega, te ofrecemos otra fecha o te devolvemos el importe completo.</p></details>
-      <details><summary>¿Cómo se paga?</summary><p>Con tarjeta, a través de la pasarela de pago segura de BBVA, que activaremos en los próximos días. Mientras tanto, envía tu preinscripción y te confirmamos plaza y forma de pago.</p></details><details><summary>¿Hay descuentos?</summary><p>Sí: packs de 3 talleres y de los 6 talleres, y un 10&nbsp;% si venís 4 o más de la misma clase.</p></details><details><summary>¿Cuándo salen los cursos online?</summary><p>Estamos preparando el temario. Si quieres que te avisemos, pulsa «Avisadme cuando estén» en la sección Online o indícalo en tu preinscripción.</p></details>
       <details><summary>¿Puedo ir si ya me he graduado?</summary><p>Sí, si quedan plazas una semana antes del taller. Los estudiantes tienen prioridad.</p></details>
+      <details><summary>¿Qué incluye el precio?</summary><p>El taller completo, el material y el dossier, el café y el diploma de asistencia. Los precios son finales y están exentos de IVA: no hay gastos de gestión ni de envío.</p></details>
+      <details><summary>¿Hay descuentos?</summary><p>Sí: el pack de 3 talleres de 8 h (390 €), el de los 6 talleres (795 €) y un 10 % si venís 4 o más de la misma clase. Si eres delegado o delegada y organizas el grupo, tu plaza es gratis. Los descuentos no se acumulan entre sí.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Con tarjeta de débito o crédito, a través de la pasarela segura de BBVA. Introduces los datos de la tarjeta en la página del banco, así que nosotros no tenemos acceso a ellos. Antes de pagar tienes que aceptar los <a href="/condiciones/">términos y condiciones</a>.</p></details>
+      <details><summary>¿Cuándo tengo la plaza confirmada?</summary><p>Cuando pagas. En ese momento te llega un email con la confirmación, el detalle de los talleres y las condiciones. Unos días antes del taller te escribimos con el lugar exacto, el horario y lo que debes llevar.</p></details>
+      <details><summary>¿Me enviáis algo a casa?</summary><p>No. Los talleres son presenciales en Sevilla y no hay envíos. El material, el dossier y el diploma se entregan en el propio taller; si no puedes recoger el diploma, te lo mandamos en PDF por email.</p></details>
+      <details><summary>¿Me dan un diploma?</summary><p>Sí. Al terminar el taller completo recibes un diploma de asistencia de Osten Academy con las horas y los contenidos.</p></details>
+      <details><summary>¿Puedo cancelar y que me devuelvan el dinero?</summary><p>Sí. Tienes 14 días desde la inscripción para desistir sin dar explicaciones y te devolvemos todo. Después, puedes cancelar con devolución completa hasta 7 días antes del taller. Escríbenos a <a href="mailto:academy@osten.es">academy@osten.es</a>.</p></details>
+      <details><summary>¿Y si no puedo ir y quedan menos de 7 días?</summary><p>No hay devolución, pero no pierdes la plaza: puedes cedérsela a otro estudiante avisándonos antes del taller, o pasarla a otra edición del mismo taller si hay sitio.</p></details>
+      <details><summary>¿Cómo y cuándo se hace la devolución?</summary><p>Al mismo medio de pago que usaste, sin ningún coste y en un máximo de 14 días. Si cancelas un taller de un pack, te devolvemos la diferencia entre lo que pagaste y el precio de los talleres que mantienes. Todo el detalle está en los <a href="/condiciones/">términos y condiciones</a>.</p></details>
+      <details><summary>¿Y si no se llena el grupo?</summary><p>El taller se hace a partir de 8 alumnos. Si no se llega, te avisamos con al menos 7 días de antelación y eliges entre otra fecha o la devolución del importe completo.</p></details>
+      <details><summary>¿Cuándo salen los cursos online?</summary><p>Estamos preparando el temario. Si quieres que te avisemos, pulsa «Avisadme cuando estén» en la sección Online o indícalo en tu preinscripción.</p></details>
     </div>
   </div>
 </section>

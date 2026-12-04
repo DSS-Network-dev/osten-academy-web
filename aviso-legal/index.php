@@ -71,7 +71,7 @@ require "$baseDir/lib/header.php";
 <p>Te comprometes a usar la web y sus contenidos de forma lícita, de buena fe y conforme a este aviso legal, y a no emplearlos para actividades ilícitas, para dañar la web o los sistemas del titular o de terceros, ni para enviar información falsa o de otras personas sin su autorización.</p>
 
 <h2>4. Información sobre los talleres</h2>
-<p>Las fechas, precios y contenidos de los talleres se publican con carácter informativo y pueden ser provisionales hasta que se confirme la plaza. Enviar la preinscripción no supone una reserva en firme: te escribiremos para confirmar plaza y forma de pago. Las condiciones de inscripción, pago y cancelación se te comunicarán antes de formalizar la reserva.</p>
+<p>Las fechas, precios y contenidos de los talleres se publican con carácter informativo y pueden ser provisionales hasta que se confirme la plaza. Enviar la preinscripción no supone una reserva en firme: te escribiremos para confirmar plaza y forma de pago. Las condiciones de inscripción, pago, cancelación y devolución están en los <a href="/condiciones/">términos y condiciones</a>.</p>
 <p>Las imágenes del futuro centro Osten Academy son ilustraciones conceptuales, algunas creadas con inteligencia artificial, y no muestran instalaciones existentes.</p>
 
 <h2>5. Propiedad intelectual e industrial</h2>

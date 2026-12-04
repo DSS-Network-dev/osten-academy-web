@@ -93,3 +93,12 @@ if (form) {
     } catch (_) { show("No se ha podido enviar. Inténtalo de nuevo en unos minutos.", false); }
   });
 }
+
+// Pago: el botón solo se activa con los términos aceptados y la pasarela lista
+// (cuando esté integrada Redsys, poner data-ready="1" en #payBtn)
+(() => {
+  const ok = document.getElementById("aceptoCondiciones"), pay = document.getElementById("payBtn");
+  if (!ok || !pay) return;
+  const sync = () => { pay.disabled = !(ok.checked && pay.dataset.ready === "1"); };
+  ok.addEventListener("change", sync); sync();
+})();

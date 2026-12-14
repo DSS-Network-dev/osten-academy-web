@@ -5,3 +5,8 @@ composer.phar
 .DS_Store
 Thumbs.db
 *.log
+.DS_Store
+.tokensave/
+.claude/settings.local.json
+node_modules/
+*.log

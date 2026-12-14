@@ -94,11 +94,23 @@ if (form) {
   });
 }
 
-// Pago: el botón solo se activa con los términos aceptados y la pasarela lista
-// (cuando esté integrada Redsys, poner data-ready="1" en #payBtn)
+// Pago: con el formulario completo (privacidad incluida), talleres elegidos y términos aceptados,
+// /?oa_reservar=id,id los mete en el pedido (inc/compra.php) y abre finalizar compra
 (() => {
-  const ok = document.getElementById("aceptoCondiciones"), pay = document.getElementById("payBtn");
-  if (!ok || !pay) return;
-  const sync = () => { pay.disabled = !(ok.checked && pay.dataset.ready === "1"); };
-  ok.addEventListener("change", sync); sync();
+  const ok = document.getElementById("aceptoCondiciones"), pay = document.getElementById("payBtn"), checks = document.getElementById("checks"), form = document.getElementById("form");
+  if (!ok || !pay || !checks || !form) return;
+  const ids = () => [...checks.querySelectorAll('input[name="talleres"]:checked')].map(b => b.dataset.id);
+  const sync = () => { pay.disabled = !(ok.checked && ids().length && form.checkValidity()); };
+  ok.addEventListener("change", sync); form.addEventListener("input", sync); form.addEventListener("change", sync); sync();
+  pay.addEventListener("click", () => { location.href = "/?oa_reservar=" + ids().join(","); });
+})();
+
+// Menú móvil (burger)
+(() => {
+  const btn = document.querySelector(".burger");
+  if (!btn) return;
+  const set = open => { btn.setAttribute("aria-expanded", open); document.body.classList.toggle("nav-open", open); };
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", e => e.key === "Escape" && set(false));
+  document.querySelectorAll("#mainnav a").forEach(a => a.addEventListener("click", () => set(false)));
 })();

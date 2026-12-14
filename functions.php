@@ -10,6 +10,7 @@ require __DIR__ . '/inc/seo.php';
 require __DIR__ . '/inc/preinscripcion.php';
 if ( class_exists( 'WooCommerce' ) ) {
 	require __DIR__ . '/inc/compra.php';
+	require __DIR__ . '/inc/pago.php';
 }
 
 // Páginas de la web (slug => título). Se crean al activar el theme; la portada es "inicio".

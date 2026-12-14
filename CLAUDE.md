@@ -4,7 +4,7 @@ Web de Osten Academy (academy.osten.es): talleres prácticos para estudiantes de
 
 - Theme WordPress hijo de `dss-theme-core` (ver su `CLAUDE.md`). La web estática original está en la rama `dev`.
 - Local: `~/Local Sites/osten-acedemy` (themes enlazados por symlink: `dss-theme-core`, `osten-academy` → este repo).
-- Plugins: elementor (+ pro). Sin WooCommerce ni CF7 (el formulario es propio).
+- Plugins: elementor (+ pro), WooCommerce + Redsys (redsyspur) para el pago. Sin CF7 (el formulario es propio).
 - Prefijo: funciones `osten_`, dominio `osten`. Las clases CSS son las de la web original (`.wrap`, `.btn`, `.view`…), no `.dss-`.
 
 ## Cómo está montado
@@ -19,6 +19,7 @@ template-parts/footer.php      pie original (sello SVG + legales)
 template-parts/home/{slug}.php HTML de cada página tal cual (inicio, tutores, cursos, instalaciones, inscripcion, dudas, legales)
 seo/{slug}.php                 title, description, noindex y JSON-LD; los pinta inc/seo.php (+ OG, favicon, preload de Figtree)
 inc/preinscripcion.php         admin-post oa_preinscripcion: honeypot, 1 envío/30 s por IP, validación, dss_save_message, wp_mail
+inc/pago.php                   admin-post oa_pagar ("Pagar con tarjeta" de /inscripcion/): crea el pedido Woo con los datos del formulario (producto por SKU = data-id, pack como tasa negativa) y redirige a Redsys sin carrito ni finalizar compra
 assets/css/theme.css           estilos originales (tokens propios en :root: --brand #003B4D, beige #D0D09F) + Figtree autoalojada
 assets/js/theme.js             interacción: tutores, precio/packs (best()), ?taller= / ?aviso=, envío del formulario a form.action
 ```
@@ -27,7 +28,7 @@ assets/js/theme.js             interacción: tutores, precio/packs (best()), ?ta
 
 - El HTML está en `template-parts/home/{slug}.php`. Rutas de imágenes con `get_stylesheet_directory_uri()`; enlaces internos absolutos (`/cursos/`, `/inscripcion/?taller=<id>`): WordPress tiene que estar en la raíz del dominio.
 - Fechas, precios o tutores: tocar el HTML **y** el `jsonld` de `seo/{slug}.php` (Course/CourseInstance/Offer en cursos, Person en tutores, FAQPage en dudas). Los nodos se enlazan por `@id` (`https://academy.osten.es/#organizacion`…).
-- Packs: `data-price` / `data-h` de los checkboxes de inscripción; importes en `best()` de `theme.js`.
+- Packs: `data-price` / `data-h` de los checkboxes de inscripción; importes en `best()` de `theme.js`, en `inc/compra.php` (tasa del carrito) **y** en `osten_pack_total()` de `inc/pago.php` (lo que se cobra desde /inscripcion/). Precio de cada taller = producto Woo (SKU = `data-id`).
 - Página nueva: añadirla a `osten_pages()`, crear `template-parts/home/{slug}.php` y `seo/{slug}.php`, y el enlace en header/footer.
 - Destinatario del formulario: DSS Core → Datos (email); remitente: DSS Core → Correo.
 

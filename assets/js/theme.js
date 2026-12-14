@@ -94,15 +94,25 @@ if (form) {
   });
 }
 
-// Pago: con el formulario completo (privacidad incluida), talleres elegidos y términos aceptados,
-// /?oa_reservar=id,id los mete en el pedido (inc/compra.php) y abre finalizar compra
+// Pago: con el formulario completo (privacidad incluida), talleres elegidos y términos aceptados, envía el formulario
+// a admin-post.php?action=oa_pagar (inc/pago.php): crea el pedido y redirige a Redsys sin pasar por finalizar compra
 (() => {
   const ok = document.getElementById("aceptoCondiciones"), pay = document.getElementById("payBtn"), checks = document.getElementById("checks"), form = document.getElementById("form");
   if (!ok || !pay || !checks || !form) return;
-  const ids = () => [...checks.querySelectorAll('input[name="talleres"]:checked')].map(b => b.dataset.id);
-  const sync = () => { pay.disabled = !(ok.checked && ids().length && form.checkValidity()); };
+  const sel = () => [...checks.querySelectorAll('input[name="talleres"]:checked')];
+  const sync = () => { pay.disabled = !(ok.checked && sel().length && form.checkValidity()); };
   ok.addEventListener("change", sync); form.addEventListener("input", sync); form.addEventListener("change", sync); sync();
-  pay.addEventListener("click", () => { location.href = "/?oa_reservar=" + ids().join(","); });
+  pay.addEventListener("click", () => {
+    form.querySelectorAll('input[name="taller_ids[]"]').forEach(i => i.remove());
+    sel().forEach(b => { const i = document.createElement("input"); i.type = "hidden"; i.name = "taller_ids[]"; i.value = b.dataset.id; form.append(i); });
+    pay.disabled = true; pay.textContent = "Redirigiendo al banco…";
+    form.action = pay.dataset.action;
+    form.submit();
+  });
+  // Vuelta con error desde oa_pagar
+  const err = { datos: "Revisa tus datos y acepta la política de datos y los términos.", talleres: "Elige al menos un taller.", off: "El pago con tarjeta no está disponible ahora mismo.", error: "No se ha podido iniciar el pago. Inténtalo de nuevo." }[new URLSearchParams(location.search).get("pago")];
+  const msg = document.getElementById("formMsg");
+  if (err && msg) { msg.textContent = err; msg.style.background = "#FBEBEB"; msg.style.color = "#9B2C2C"; msg.classList.add("show"); }
 })();
 
 // Menú móvil (burger)

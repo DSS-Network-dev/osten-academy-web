@@ -34,8 +34,8 @@
         <div class="paybox" id="paybox">
           <div class="top"><h3>Paso 3 · Pago seguro</h3></div>
           <p>Pagarás con tarjeta a través de la pasarela segura de BBVA.</p>
-          <label class="acepta"><input type="checkbox" id="aceptoCondiciones" name="acepto_condiciones" required> <span>He leído y acepto los <a href="/condiciones/" target="_blank">términos y condiciones</a>: precios, cancelaciones, devoluciones y derecho de desistimiento. <b class="req">*</b></span></label>
-          <button class="btn" type="button" id="payBtn" disabled>Pagar con tarjeta</button>
+          <label class="acepta"><input type="checkbox" id="aceptoCondiciones" name="acepto_condiciones" form="form" required> <span>He leído y acepto los <a href="/condiciones/" target="_blank">términos y condiciones</a>: precios, cancelaciones, devoluciones y derecho de desistimiento. <b class="req">*</b></span></label>
+          <button class="btn" type="button" id="payBtn" data-action="<?php echo esc_url( admin_url( 'admin-post.php?action=oa_pagar' ) ); ?>" disabled>Pagar con tarjeta</button>
           <p class="pay-legal">Servicio presencial: no hay envíos ni gastos de envío. Recibirás la confirmación por email. <a href="/condiciones/#cancelacion">Cancelaciones y devoluciones</a></p>
           <div class="lock"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago cifrado en la pasarela del banco: no guardamos los datos de tu tarjeta.</div>
         </div>

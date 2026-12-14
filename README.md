@@ -1,7 +1,6 @@
 # Osten Academy — academy.osten.es
 
-Web estática (HTML + CSS + JS, sin build) con un endpoint PHP para el formulario de preinscripción. Se sube tal cual a la raíz del subdominio **academy.osten.es** en Plesk (Apache + PHP 8). Todas las rutas son absolutas desde la raíz (`/assets/...`), así que tiene que ir en la raíz del subdominio, no en una subcarpeta.
-
+Theme hijo de WordPress sobre **dss-theme-core** (`Template: dss-theme-core`). El diseño y el contenido son los de la web estática original (rama `dev`), pasados a secciones del theme. Detalles técnicos en `CLAUDE.md`.
 ## URLs
 
 | URL | Contenido |
@@ -20,17 +19,18 @@ Los botones «Reservar plaza» llevan a `/inscripcion/?taller=<id>` y dejan marc
 ## Estructura
 
 ```
-index.html, tutores/, cursos/, instalaciones/, inscripcion/, dudas/   Una carpeta con index.html por página
-404.html, favicon.svg/.png, apple-touch-icon.png, robots.txt, sitemap.xml, .htaccess
-assets/css/styles.css      Estilos + Figtree autoalojada
-assets/js/main.js          Solo interacción: desplegar tutores, precio/packs, preselección y envío del formulario
-assets/fonts/              Figtree woff2 (latin + latin-ext, 400–800)
-assets/img/                logos/, escudos/, tutores/, instalaciones/, og/ (imagen para compartir 1200×630)
-api/preinscripcion.php     Recibe el formulario y lo manda por email
-api/config.php             Destinatario y remitente (bloqueado desde la web)
+style.css, functions.php        cabecera del theme y filtros del core (páginas, secciones, Elementor)
+page.php, 404.php               página = Elementor si está maquetada; si no, template-parts/home/{slug}.php
+template-parts/header.php, footer.php   cabecera y pie de la web original
+template-parts/home/{slug}.php  HTML de cada página (inicio, tutores, cursos…)
+seo/{slug}.php                  title, description, noindex y JSON-LD de cada página (inc/seo.php)
+inc/preinscripcion.php          formulario de /inscripcion/ → admin-post → wp_mail
+assets/css/theme.css            estilos + Figtree autoalojada
+assets/js/theme.js              solo interacción (tutores, precio/packs, preselección, envío)
+assets/img/, assets/fonts/, assets/docs/
 ```
 
-Todo el contenido (tutores, talleres, calendario, cursos online) está escrito en el HTML; el JavaScript ya no genera contenido, para que lo lean todos los buscadores y rastreadores.
+Todo el contenido sigue en el HTML (no lo genera el JS) para SEO.
 
 ## Marca
 
@@ -61,16 +61,16 @@ Al integrar Redsys:
 4. **Después de pagar**: email de confirmación con el detalle del pedido, el importe, la referencia de Redsys y las condiciones adjuntas en PDF (soporte duradero, art. 98.7 TRLGDCU).
 5. Página de pago OK / KO con enlace a las condiciones y al email de contacto.
 
-## Despliegue en Plesk
+## Despliegue
 
-1. Crear el subdominio `academy.osten.es` y emitir el SSL (Let's Encrypt).
-2. Subir el contenido de esta carpeta al document root del subdominio.
-3. `api/config.php` ya apunta a academy@osten.es como destinatario y remitente: crear ese buzón y comprobar que el dominio tiene SPF/DKIM para el servidor que envía.
-4. Probar un envío real desde `/inscripcion/`.
-5. Dar de alta `https://academy.osten.es/` en Search Console, enviar el `sitemap.xml` y revisar los datos estructurados con la Prueba de resultados enriquecidos.
-6. Opcional: enlazar a `https://academy.osten.es/` desde osten.es y ostenrecovery.es.
+1. WordPress en la raíz de `academy.osten.es` (las rutas internas `/cursos/`… son absolutas desde la raíz) con SSL.
+2. Subir `dss-theme-core` y este theme a `wp-content/themes/` y activar **Osten Academy**: crea las páginas y pone Inicio como portada.
+3. Ajustes → Enlaces permanentes: «Nombre de la entrada».
+4. DSS Core → Datos: email `academy@osten.es` (destinatario del formulario); DSS Core → Correo: remitente. SMTP con un plugin (p. ej. WP Mail SMTP) y SPF/DKIM del dominio.
+5. Probar un envío real desde `/inscripcion/`.
+6. Search Console con `https://academy.osten.es/wp-sitemap.xml` y la Prueba de resultados enriquecidos.
 
-En local: `php -S localhost:8000` en la raíz. En `localhost` el formulario muestra el aviso de vista previa y no envía nada.
+En `localhost` el formulario muestra el aviso de vista previa y no envía nada (en un dominio `.local` sí envía).
 
 ## Pendiente antes de publicar
 

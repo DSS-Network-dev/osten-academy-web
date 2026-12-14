@@ -23,7 +23,6 @@
         <label class="legal"><input type="checkbox" name="privacidad" required> <span>He leído la <a href="/privacidad/" target="_blank">política de privacidad</a> y acepto que se traten mis datos para gestionar esta preinscripción. <b class="req">*</b> Las cancelaciones y devoluciones se rigen por los <a href="/condiciones/" target="_blank">términos y condiciones</a>.</span></label>
         <p class="infobasica"><b>Responsable:</b> Fisiosten Recovery SL. <b>Finalidad:</b> gestionar tu preinscripción y contactarte sobre los talleres. <b>Legitimación:</b> tu consentimiento. <b>Destinatarios:</b> no se ceden datos a terceros salvo obligación legal. <b>Derechos:</b> acceso, rectificación, supresión y otros, escribiendo a <a href="mailto:academy@osten.es">academy@osten.es</a>. Más información en la <a href="/privacidad/" target="_blank">política de privacidad</a>.</p>
         <div class="msg" id="formMsg" role="status" aria-live="polite"></div>
-        <div class="field full"><button class="btn btn-primary" type="submit">Enviar preinscripción</button></div>
       </form>
       <aside class="summary" aria-live="polite">
         <h3>Tu selección</h3>

@@ -10,6 +10,22 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'admin_post_oa_pagar', 'osten_pagar' );
 add_action( 'admin_post_nopriv_oa_pagar', 'osten_pagar' );
 
+// Datos del alumno (meta del pedido) en los correos de WooCommerce, al admin y al cliente.
+add_filter(
+	'woocommerce_email_order_meta_fields',
+	function ( $fields, $sent_to_admin, $order ) {
+		foreach ( [ 'Universidad', 'Grado', 'Curso', 'Compañeros' ] as $key ) {
+			$value = $order->get_meta( $key );
+			if ( '' !== $value ) {
+				$fields[ $key ] = [ 'label' => $key, 'value' => $value ];
+			}
+		}
+		return $fields;
+	},
+	10,
+	3
+);
+
 /**
  * Pasarela Redsys (redirección) activa: sin ella el botón de pago queda desactivado.
  */

@@ -1,12 +1,7 @@
-/vendor/
-/lib/app_data_local.php
-composer.lock
-composer.phar
 .DS_Store
 Thumbs.db
 *.log
-.DS_Store
 .tokensave/
+.serena/
 .claude/settings.local.json
 node_modules/
-*.log
